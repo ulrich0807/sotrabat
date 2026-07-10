@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-medium {
+  font-weight: 700;
+}
+.text-sm {
+  font-size: 1rem;
+}

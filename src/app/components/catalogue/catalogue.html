@@ -1,0 +1,97 @@
+<main class="w-full pt-20 overflow-x-hidden bg-gray-50">
+
+  <!-- En-tête globalisé pour tous les produits -->
+  <section class="bg-[#1c3c62] py-16 md:py-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/20"></div>
+    <div class="relative z-10 px-4 mx-auto max-w-7xl md:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 uppercase tracking-wider">
+        Notre Catalogue
+      </h1>
+      <div class="w-24 h-1.5 bg-[#7cda24] mx-auto mb-6"></div>
+      <p class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto">
+        Découvrez notre sélection de matériaux d'exception. Des parquets élégants aux feuilles de marbre sophistiquées, en passant par nos films adhésifs architecturaux.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="px-4 mx-auto max-w-7xl md:px-8">
+
+      <!-- Filtres de catégories dynamiques -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        @for (cat of categories; track cat) {
+          <button
+            (click)="setCategory(cat)"
+            class="px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 border-2 outline-none"
+            [class.bg-[#7cda24]]="selectedCategory === cat"
+            [class.border-[#7cda24]]="selectedCategory === cat"
+            [class.text-white]="selectedCategory === cat"
+            [class.bg-white]="selectedCategory !== cat"
+            [class.border-gray-200]="selectedCategory !== cat"
+            [class.text-gray-600]="selectedCategory !== cat"
+            [class.hover:border-[#7cda24]]="selectedCategory !== cat">
+            {{ cat }}
+          </button>
+        }
+      </div>
+
+      <!-- Grille des produits -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        @for (product of filteredProducts; track product.ref) {
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-xl transition-shadow duration-300">
+
+            <div class="relative h-64 overflow-hidden bg-gray-200">
+              <img [src]="product.image" [alt]="product.name" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+
+              @if (product.tag) {
+                <div class="absolute top-4 right-4 bg-[#1c3c62] text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wide">
+                  {{ product.tag }}
+                </div>
+              }
+
+              <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm text-[#1c3c62] text-xs font-bold px-3 py-1 rounded">
+                {{ product.category }}
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="text-xs text-gray-400 font-mono mb-2">Réf: {{ product.ref }}</div>
+              <h3 class="text-xl font-bold text-[#1c3c62] mb-3 leading-tight">{{ product.name }}</h3>
+              <p class="text-gray-600 text-sm mb-6 line-clamp-2">{{ product.description }}</p>
+
+              <a routerLink="/devis" class="inline-flex items-center justify-center w-full py-3 bg-gray-50 text-[#1c3c62] font-bold text-sm rounded-xl border border-gray-200 hover:bg-[#7cda24] hover:text-white hover:border-[#7cda24] transition-all duration-300 group/btn">
+                Demander un devis
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-2 transform group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            </div>
+
+          </div>
+        }
+      </div>
+
+      <!-- Message d'état vide globalisé -->
+      @if (filteredProducts.length === 0) {
+        <div class="text-center py-20">
+          <p class="text-gray-500 text-lg">Aucun produit ne correspond à cette catégorie pour le moment.</p>
+        </div>
+      }
+
+    </div>
+  </section>
+
+  <!-- Bannière sur-mesure globalisée -->
+  <section class="bg-[#1c3c62] py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-white mb-6">Un projet ou un motif spécifique en tête ?</h2>
+      <p class="text-gray-300 mb-8 text-lg">
+        En partenariat direct avec nos usines et fournisseurs, nous pouvons trouver ou réaliser des matériaux 100% sur-mesure pour donner vie à vos idées.
+      </p>
+      <a routerLink="/contact" class="inline-block bg-[#7cda24] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#68b51d] transition-colors shadow-lg">
+        CONTACTEZ-NOUS POUR UN PROJET SUR-MESURE
+      </a>
+    </div>
+  </section>
+
+</main>

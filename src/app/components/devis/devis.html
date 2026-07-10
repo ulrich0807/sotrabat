@@ -1,0 +1,199 @@
+<div class="min-h-screen bg-gray-50 pt-20 relative">
+
+  <div class="bg-white shadow-sm border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-medium text-gray-500">Étape {{ currentStep }} sur {{ totalSteps }}</span>
+        <span class="text-sm font-bold text-[#1c3c62]">{{ progressPercentage }}%</span>
+      </div>
+      <div class="h-2.5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="h-full bg-[#7cda24] transition-all duration-500 ease-out rounded-full" [style.width.%]="progressPercentage"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="py-12 px-4">
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-gray-100">
+
+        @if (currentStep === 1) {
+          <div class="animate-fadeIn">
+            <h1 class="font-bold text-2xl md:text-3xl text-[#1c3c62] mb-3">Quel type de projet souhaitez-vous réaliser ?</h1>
+            <p class="text-gray-500 mb-8 text-lg">Sélectionnez le type de travaux qui correspond à votre besoin</p>
+            <div class="grid sm:grid-cols-2 gap-5">
+              @for (project of projectTypes; track project.id; let i = $index) {
+                <button
+                  (click)="selectProject(i)"
+                  class="p-6 rounded-xl border-2 text-left flex flex-col items-start transition-all duration-200 outline-none bg-white"
+                  [class.border-[#7cda24]]="project.selected"
+                  [class.border-gray-100]="!project.selected"
+                  [class.hover:border-gray-300]="!project.selected"
+                  [class.hover:shadow-sm]="!project.selected">
+
+                  <div class="mb-4 transition-colors duration-200"
+                       [class.text-[#7cda24]]="project.selected"
+                       [class.text-gray-400]="!project.selected">
+                    @switch (project.icon) {
+                      @case ('house') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                      }
+                      @case ('hammer') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"></path><path d="m18 15 4-4"></path><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"></path></svg>
+                      }
+                      @case ('sdb') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.622 17.897-10.68-2.913"></path><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"></path></svg>
+                      }
+                      @case ('peinture') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.622 17.897-10.68-2.913"></path><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"></path><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"></path></svg>
+                      }
+                      @case ('ruler') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>
+                      }
+                      @case ('autre') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                      }
+                    }
+                  </div>
+
+                  <span class="font-semibold text-[17px]"
+                        [class.text-[#7cda24]]="project.selected"
+                        [class.text-[#1c3c62]]="!project.selected">
+                    {{ project.label }}
+                  </span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @else if (currentStep === 2) {
+          <div class="animate-fadeIn">
+            <h1 class="font-bold text-2xl md:text-3xl text-[#1c3c62] mb-3">Quel est votre budget approximatif ?</h1>
+            <p class="text-gray-500 mb-8 text-lg">Cela nous aide à vous proposer les meilleures solutions adaptées à votre budget.</p>
+            <div class="space-y-4">
+              @for (option of budgetOptions; track $index) {
+                <button (click)="selectBudget($index)" class="w-full p-5 rounded-xl border-2 text-left transition-all duration-200 flex items-center gap-5 group outline-none" [class.border-[#7cda24]]="option.selected" [class.bg-[#7cda24]/5]="option.selected" [class.border-gray-100]="!option.selected" [class.hover:border-[#1c3c62]/30]="!option.selected">
+                <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" [class.border-[#7cda24]]="option.selected" [class.bg-[#7cda24]]="option.selected" [class.border-gray-300]="!option.selected">
+                  @if (option.selected) { <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"></path></svg> }
+                </div>
+                <span class="font-medium text-lg" [class.text-[#1c3c62]]="option.selected" [class.text-gray-600]="!option.selected">{{ option.label }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @else if (currentStep === 3) {
+          <div class="animate-fadeIn">
+            <h1 class="font-bold text-2xl md:text-3xl text-[#1c3c62] mb-3">Quand souhaitez-vous commencer ?</h1>
+            <p class="text-gray-500 mb-8 text-lg">Cela nous permet d'organiser le planning de nos artisans.</p>
+            <div class="space-y-4">
+              @for (d of delayOptions; track $index; let i = $index) {
+                <button (click)="selectDelay(i)" class="w-full p-5 rounded-xl border-2 text-left transition-all duration-200 flex items-center gap-5 group outline-none" [class.border-[#7cda24]]="d.selected" [class.bg-[#7cda24]/5]="d.selected" [class.border-gray-100]="!d.selected" [class.hover:border-[#1c3c62]/30]="!d.selected">
+                <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" [class.border-[#7cda24]]="d.selected" [class.border-gray-300]="!d.selected">
+                  @if (d.selected) { <div class="w-2.5 h-2.5 bg-[#7cda24] rounded-full"></div> }
+                </div>
+                <span class="font-medium text-lg" [class.text-[#1c3c62]]="d.selected" [class.text-gray-600]="!d.selected">{{ d.label }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @else if (currentStep === 4) {
+          <div class="animate-fadeIn">
+            <h1 class="font-bold text-2xl md:text-3xl text-[#1c3c62] mb-3">Avez-vous d'autres précisions ?</h1>
+            <p class="text-gray-500 mb-8 text-lg">Informations utiles et lieu des travaux.</p>
+
+            <div class="space-y-6">
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">Code Postal / Ville des travaux</label>
+                <input type="text" [(ngModel)]="formData.codePostal" placeholder="Ex: 1219 Vernier" class="w-full p-4 text-gray-900 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7cda24] transition-all">
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">Description de votre projet (Optionnel)</label>
+                <textarea rows="4" [(ngModel)]="formData.description" placeholder="Donnez-nous quelques détails (surface, matériaux souhaités...)" class="w-full p-4 text-gray-900 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7cda24] transition-all"></textarea>
+              </div>
+            </div>
+          </div>
+        }
+
+        @else if (currentStep === 5) {
+          <div class="animate-fadeIn">
+            <h1 class="font-bold text-2xl md:text-3xl text-[#1c3c62] mb-3">À qui devons-nous envoyer le devis ?</h1>
+            <p class="text-gray-500 mb-8 text-lg">Dernière étape ! Renseignez vos coordonnées.</p>
+
+            <div class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-bold text-gray-700 mb-2">Prénom *</label>
+                  <input type="text" [(ngModel)]="formData.prenom" placeholder="Votre prénom" class="w-full p-4 text-gray-900 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7cda24] transition-all">
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-gray-700 mb-2">Nom *</label>
+                  <input type="text" [(ngModel)]="formData.nom" placeholder="Votre nom" class="w-full p-4 text-gray-900 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7cda24] transition-all">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">Adresse Email *</label>
+                <input type="email" [(ngModel)]="formData.email" placeholder="email@exemple.ch" class="w-full p-4 text-gray-900 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7cda24] transition-all">
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">Téléphone *</label>
+                <input type="tel" [(ngModel)]="formData.telephone" placeholder="+41 XX XXX XX XX" class="w-full p-4 text-gray-900 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7cda24] transition-all">
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="flex flex-col-reverse sm:flex-row gap-4 mt-12">
+          @if (currentStep > 1) {
+            <button (click)="goBack()" class="flex-1 py-4 border-2 border-gray-200 rounded-xl font-bold text-gray-600 hover:bg-gray-50 transition-colors">
+              RETOUR
+            </button>
+          }
+          @if (currentStep < totalSteps) {
+            <button (click)="goNext()" class="flex-1 py-4 bg-[#7cda24] text-white rounded-xl font-bold hover:bg-[#68b51d] shadow-md transition-colors flex justify-center items-center gap-2">
+              CONTINUER
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          } @else {
+            <button (click)="submitQuote()" [disabled]="enCoursDEnvoi" class="flex-1 py-4 bg-[#1c3c62] text-white rounded-xl font-bold hover:bg-[#132a45] shadow-lg transition-colors flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+              {{ enCoursDEnvoi ? 'ENVOI EN COURS...' : 'ENVOYER MA DEMANDE' }}
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </button>
+          }
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  @if (showSuccessPopup) {
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-all">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 md:p-10 text-center animate-fadeIn transform scale-100">
+
+        <div class="w-20 h-20 bg-[#7cda24]/20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10 text-[#7cda24]" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+
+        <h3 class="text-2xl font-bold text-[#1c3c62] mb-4">Demande bien reçue !</h3>
+
+        <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+          Merci <span class="font-bold text-[#1c3c62]">{{ formData.prenom || 'pour votre confiance' }}</span>, votre demande a été prise en compte avec succès.
+          <br><br>
+          Notre équipe va l'étudier attentivement et nous reviendrons vers vous au plus vite !
+        </p>
+
+        <button (click)="closePopup()" class="w-full py-4 bg-[#1c3c62] text-white rounded-xl font-bold hover:bg-[#132a45] shadow-lg transition-colors">
+          RETOUR À L'ACCUEIL
+        </button>
+      </div>
+    </div>
+  }
+
+</div>

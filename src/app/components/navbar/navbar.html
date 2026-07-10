@@ -1,0 +1,93 @@
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- LOGO -->
+      <a routerLink="/accueil" class="flex items-center gap-3">
+        <img src="assets/logo.jpeg" class="w-32 sm:w-[180px] object-contain" alt="Logo Sotrabat">
+      </a>
+
+      <!-- 💻 MENU GRAND ÉCRAN (Blanc et épuré) -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a routerLink="/accueil" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">ACCUEIL</a>
+
+        <div class="relative group">
+          <a class="flex items-center gap-1 font-bold text-sm text-[#1c3c62] hover:text-[#7cda24] transition-colors cursor-pointer">
+            NOS SERVICES
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 group-hover:rotate-180 transition-transform duration-300"><path d="m6 9 6 6 6-6"></path></svg>
+          </a>
+
+          <div class="absolute top-full left-0 mt-2 w-72 bg-white shadow-xl rounded-md border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+            <div class="py-2">
+              <a routerLink="/renovation" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Rénovation complète</a>
+              <a routerLink="/parquets" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Pose de parquets</a>
+              <a routerLink="/feuille-de-marbre" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Feuilles de Marbre</a>
+              <a routerLink="/films-adhesifs-architecturaux" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Films Adhésifs Architecturaux</a>
+              <a routerLink="/revetement-de-sol-en-dalle-de-pvc" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Dalles PVC</a>
+              <a routerLink="/etancheite-liquide" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Etanchéité liquide</a>
+            </div>
+          </div>
+        </div>
+
+        <a routerLink="/realisations" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">RÉALISATIONS</a>
+        <a routerLink="/catalogue" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">CATALOGUE</a>
+        <a routerLink="/contact" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">CONTACT</a>
+      </nav>
+
+      <!-- BOUTON DEVIS BUREAU -->
+      <div class="hidden lg:block">
+        <a routerLink="/devis" class="bg-[#1c3c62] text-white px-6 py-3 rounded-md font-bold text-sm hover:bg-[#132a45] transition-colors shadow-sm">
+          DEMANDER UN DEVIS
+        </a>
+      </div>
+
+      <!-- 📱 BOUTON HAMBURGER MOBILE -->
+      <button class="lg:hidden text-[#1c3c62] p-2 focus:outline-none" (click)="toggleMobileMenu()">
+        @if (isMobileMenuOpen) {
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        }
+      </button>
+
+    </div>
+  </div>
+
+  <!-- 📱 MENU MOBILE (Design différent : Bleu foncé avec texte blanc/vert) -->
+  @if (isMobileMenuOpen) {
+    <div class="lg:hidden absolute top-20 left-0 w-full min-h-screen bg-[#1c3c62] shadow-2xl border-t border-gray-700 animate-fadeIn">
+      <div class="flex flex-col px-6 pt-6 pb-24 space-y-3">
+
+        <a routerLink="/accueil" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors">ACCUEIL</a>
+
+        <!-- Section Services -->
+        <div class="px-4 py-2 font-bold text-[#7cda24] uppercase tracking-wider text-sm mt-2">NOS SERVICES</div>
+        <div class="flex flex-col pl-6 space-y-1 border-l-2 border-white/20 ml-6">
+          <a routerLink="/renovation" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Rénovation complète</a>
+          <a routerLink="/parquets" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Pose de parquets</a>
+          <a routerLink="/feuille-de-marbre" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Feuilles de Marbre</a>
+          <a routerLink="/films-adhesifs-architecturaux" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Films Adhésifs Architecturaux</a>
+          <a routerLink="/revetement-de-sol-en-dalle-de-pvc" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Dalles PVC</a>
+          <a routerLink="/etancheite-liquide" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Etanchéité liquide</a>
+        </div>
+
+        <a routerLink="/realisations" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors mt-2">RÉALISATIONS</a>
+
+        <a routerLink="/catalogue" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors">CATALOGUE</a>
+
+        <a routerLink="/contact" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors">CONTACT</a>
+
+        <!-- Bouton Devis inversé pour le thème sombre -->
+        <div class="pt-6 mt-4 border-t border-white/20">
+          <a routerLink="/devis" (click)="closeMobileMenu()" class="block w-full text-center bg-[#7cda24] text-[#1c3c62] px-6 py-4 rounded-lg font-bold text-sm hover:bg-[#68b51d] hover:text-white transition-colors shadow-lg">
+            DEMANDER UN DEVIS
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+</header>
