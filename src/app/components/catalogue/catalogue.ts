@@ -20,8 +20,11 @@ interface Product {
 })
 export class Catalogue implements OnInit {
   // Nos nouvelles catégories
-  categories = ['Tous', 'Parquets', 'Feuilles de Marbre', 'Films Adhésifs'];
-  selectedCategory = 'Tous';
+// On supprime 'Tous' de la liste
+  categories = ['Parquets', 'Feuilles de Marbre', 'Films Adhésifs'];
+  
+  // On définit 'Parquets' comme catégorie sélectionnée par défaut au chargement
+  selectedCategory = 'Parquets';
 
   // Notre base de données de produits
   products: Product[] = [
@@ -80,9 +83,9 @@ export class Catalogue implements OnInit {
   // Le tableau qui sera réellement affiché sur la page (filtré ou non)
   filteredProducts: Product[] = [];
 
-  ngOnInit() {
-    // Au chargement de la page, on affiche tous les produits par défaut
-    this.filteredProducts = this.products;
+ngOnInit() {
+    // On filtre directement pour n'afficher que les parquets au démarrage
+    this.setCategory(this.selectedCategory);
   }
 
   // Fonction appelée quand on clique sur un bouton de catégorie
