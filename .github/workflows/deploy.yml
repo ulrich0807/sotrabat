@@ -1,0 +1,59 @@
+name: D�ploiement Sotrabat
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sotrabat-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build
+      - name: Pr�parer la connexion SSH
+        env:
+          SSH_KEY: ${{ secrets.INFOMANIAK_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.INFOMANIAK_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: D�verrouiller la cl� SSH
+        env:
+          SSH_PASSPHRASE: ${{ secrets.INFOMANIAK_KEY_PASSPHRASE }}
+        run: |
+          set -eu
+          eval "$(ssh-agent -s)"
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          printf '#!/bin/sh\nprintf "%%s\\n" "$SSH_PASSPHRASE"\n' > "$askpass"
+          chmod 700 "$askpass"
+          DISPLAY=:0 SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/id_ed25519 </dev/null
+      - name: Transf�rer le site
+        env:
+          SSH_HOST: ${{ secrets.INFOMANIAK_HOST }}
+          SSH_USER: ${{ secrets.INFOMANIAK_USER }}
+          DEPLOY_PATH: ${{ secrets.INFOMANIAK_PATH }}
+        run: |
+          set -eu
+          test -n "$SSH_HOST" && test -n "$SSH_USER" && test -n "$DEPLOY_PATH"
+          rsync -az --exclude=index.html -e 'ssh -o StrictHostKeyChecking=yes' dist/sotrabat-front/browser/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+          rsync -az -e 'ssh -o StrictHostKeyChecking=yes' dist/sotrabat-front/browser/index.html "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+
