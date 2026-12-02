@@ -3,34 +3,49 @@
     <div class="flex items-center justify-between h-20">
 
       <!-- LOGO -->
-      <a routerLink="/accueil" class="flex items-center gap-3">
+      <a routerLink="/" class="flex items-center gap-3">
         <img src="assets/logo.jpeg" class="w-32 sm:w-[180px] object-contain" alt="Logo Sotrabat">
       </a>
 
       <!-- 💻 MENU GRAND ÉCRAN (Blanc et épuré) -->
       <nav class="hidden lg:flex items-center gap-8">
-        <a routerLink="/accueil" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">ACCUEIL</a>
+        <a routerLink="/" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">ACCUEIL</a>
 
         <div class="relative group">
-          <a class="flex items-center gap-1 font-bold text-sm text-[#1c3c62] hover:text-[#7cda24] transition-colors cursor-pointer">
+          <a routerLink="/" fragment="services" class="flex items-center gap-1 font-bold text-sm text-[#1c3c62] hover:text-[#7cda24] transition-colors cursor-pointer">
             NOS SERVICES
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 group-hover:rotate-180 transition-transform duration-300"><path d="m6 9 6 6 6-6"></path></svg>
           </a>
 
-          <div class="absolute top-full left-0 mt-2 w-72 bg-white shadow-xl rounded-md border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+          <div class="absolute top-full left-0 mt-2 w-72 bg-white shadow-xl rounded-md border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-focus-within:opacity-100 group-hover:visible group-focus-within:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 z-50">
             <div class="py-2">
               <a routerLink="/renovation" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Rénovation complète</a>
               <a routerLink="/parquets" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Pose de parquets</a>
               <a routerLink="/feuille-de-marbre" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Feuilles de Marbre</a>
               <a routerLink="/films-adhesifs-architecturaux" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Films Adhésifs Architecturaux</a>
               <a routerLink="/revetement-de-sol-en-dalle-de-pvc" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Dalles PVC</a>
-              <a routerLink="/etancheite-liquide" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Etanchéité liquide</a>
+              <a routerLink="/etancheite-liquide" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#7cda24] transition-colors">Étanchéité liquide</a>
             </div>
           </div>
         </div>
 
-        <a routerLink="/realisations" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">RÉALISATIONS</a>
-        <a routerLink="/catalogue" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">CATALOGUE</a>
+        @for (section of sections; track section.path) {
+          <div class="relative text-gray-700" (focusout)="!container.contains($any($event.relatedTarget)) && expanded === 'desktop' + section.path && (expanded = '')" #container (keydown.escape)="toggle.focus(); expanded = ''">
+            <div class="flex items-center justify-between">
+              <a [routerLink]="section.path" (click)="closeMobileMenu()" class="py-2 text-sm font-semibold hover:underline">{{ section.label }}</a>
+              <button #toggle type="button" class="px-2 py-2" (click)="toggleSection('desktop' + section.path)" [attr.aria-label]="'Sous-menu ' + section.label" [attr.aria-expanded]="expanded === 'desktop' + section.path">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" [class.rotate-180]="expanded === 'desktop' + section.path"><path d="m3 6 5 5 5-5"/></svg>
+              </button>
+            </div>
+            @if (expanded === 'desktop' + section.path) {
+              <div class="absolute top-full left-0 w-60 bg-white shadow-lg rounded-lg py-2">
+                @for (category of section.categories; track category) {
+                  <a [routerLink]="section.path" [queryParams]="{ categorie: category }" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm hover:underline">{{ category }}</a>
+                }
+              </div>
+            }
+          </div>
+        }
         <a routerLink="/contact" class="font-medium text-sm text-gray-700 hover:text-[#7cda24] transition-colors">CONTACT</a>
       </nav>
 
@@ -42,7 +57,7 @@
       </div>
 
       <!-- 📱 BOUTON HAMBURGER MOBILE -->
-      <button class="lg:hidden text-[#1c3c62] p-2 focus:outline-none" (click)="toggleMobileMenu()">
+      <button type="button" [attr.aria-label]="isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'" [attr.aria-expanded]="isMobileMenuOpen" aria-controls="navigation-mobile" class="lg:hidden text-[#1c3c62] p-2 focus:outline-none" (click)="toggleMobileMenu()">
         @if (isMobileMenuOpen) {
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -59,10 +74,10 @@
 
   <!-- 📱 MENU MOBILE (Design différent : Bleu foncé avec texte blanc/vert) -->
   @if (isMobileMenuOpen) {
-    <div class="lg:hidden absolute top-20 left-0 w-full min-h-screen bg-[#1c3c62] shadow-2xl border-t border-gray-700 animate-fadeIn">
+    <div id="navigation-mobile" class="lg:hidden absolute top-20 left-0 w-full max-h-[calc(100dvh-5rem)] overflow-y-auto bg-[#1c3c62] shadow-2xl border-t border-gray-700 animate-fadeIn">
       <div class="flex flex-col px-6 pt-6 pb-24 space-y-3">
 
-        <a routerLink="/accueil" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors">ACCUEIL</a>
+        <a routerLink="/" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors">ACCUEIL</a>
 
         <!-- Section Services -->
         <div class="px-4 py-2 font-bold text-[#7cda24] uppercase tracking-wider text-sm mt-2">NOS SERVICES</div>
@@ -72,13 +87,26 @@
           <a routerLink="/feuille-de-marbre" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Feuilles de Marbre</a>
           <a routerLink="/films-adhesifs-architecturaux" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Films Adhésifs Architecturaux</a>
           <a routerLink="/revetement-de-sol-en-dalle-de-pvc" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Dalles PVC</a>
-          <a routerLink="/etancheite-liquide" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Etanchéité liquide</a>
+          <a routerLink="/etancheite-liquide" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Étanchéité liquide</a>
         </div>
 
-        <a routerLink="/realisations" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors mt-2">RÉALISATIONS</a>
-
-        <a routerLink="/catalogue" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors">CATALOGUE</a>
-
+        @for (section of sections; track section.path) {
+          <div class="relative text-white pl-4" (focusout)="!container.contains($any($event.relatedTarget)) && expanded === 'mobile' + section.path && (expanded = '')" #container (keydown.escape)="toggle.focus(); expanded = ''">
+            <div class="flex items-center justify-between">
+              <a [routerLink]="section.path" (click)="closeMobileMenu()" class="py-2 text-sm font-semibold hover:underline">{{ section.label }}</a>
+              <button #toggle type="button" class="px-2 py-2" (click)="toggleSection('mobile' + section.path)" [attr.aria-label]="'Sous-menu ' + section.label" [attr.aria-expanded]="expanded === 'mobile' + section.path">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" [class.rotate-180]="expanded === 'mobile' + section.path"><path d="m3 6 5 5 5-5"/></svg>
+              </button>
+            </div>
+            @if (expanded === 'mobile' + section.path) {
+              <div class="ml-4 border-l border-white/30 py-2">
+                @for (category of section.categories; track category) {
+                  <a [routerLink]="section.path" [queryParams]="{ categorie: category }" (click)="closeMobileMenu()" class="block px-4 py-2 text-sm hover:underline">{{ category }}</a>
+                }
+              </div>
+            }
+          </div>
+        }
         <a routerLink="/contact" (click)="closeMobileMenu()" class="block px-4 py-3 font-medium text-white rounded-lg hover:bg-white/10 hover:text-[#7cda24] transition-colors">CONTACT</a>
 
         <!-- Bouton Devis inversé pour le thème sombre -->

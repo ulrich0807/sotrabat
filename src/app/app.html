@@ -1,5 +1,5 @@
 
-<main class="w-full overflow-x-hidden">
+<div class="w-full overflow-x-hidden">
 
   <app-navbar></app-navbar>
 
@@ -35,36 +35,31 @@
         <div>
           <h4 class="font-semibold text-lg mb-6">Liens rapides</h4>
           <ul class="space-y-3">
-            <li><a href="/accueil" class="text-gray-400 text-sm hover:text-white transition-colors">Accueil</a></li>
-            <li><a href="/catalogue" class="text-gray-400 text-sm hover:text-white transition-colors">Catalogue</a></li>
-            <li><a href="/realisations" class="text-gray-400 text-sm hover:text-white transition-colors">Réalisations</a></li>
-            <li><a href="/contact" class="text-gray-400 text-sm hover:text-white transition-colors">Contact</a></li>
+            <li><a routerLink="/" class="text-gray-400 text-sm hover:text-white transition-colors">Accueil</a></li>
+            <li><a routerLink="/catalogue" class="text-gray-400 text-sm hover:text-white transition-colors">Catalogue</a></li>
+            <li><a routerLink="/realisations" class="text-gray-400 text-sm hover:text-white transition-colors">Réalisations</a></li>
+            <li><a routerLink="/" fragment="services" class="text-gray-400 text-sm hover:text-white transition-colors">Services</a></li>
+            <li><a routerLink="/contact" class="text-gray-400 text-sm hover:text-white transition-colors">Contact</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="font-semibold text-lg mb-6">Services</h4>
           <ul class="space-y-3">
-            <li><a href="/renovation" class="text-gray-400 text-sm hover:text-white transition-colors">Rénovation</a></li>
-            <li><a href="/parquets" class="text-gray-400 text-sm hover:text-white transition-colors">Parquets</a></li>
-            <li><a href="/films-adhesifs-architecturaux" class="text-gray-400 text-sm hover:text-white transition-colors">Films Adhésifs Architecturaux</a></li>
-            <li><a href="/revetement-de-sol-en-dalle-de-pvc" class="text-gray-400 text-sm hover:text-white transition-colors">Revêtement de sol en dalle de pvc</a></li>
+            <li><a routerLink="/renovation" class="text-gray-400 text-sm hover:text-white transition-colors">Travaux de rénovation</a></li>
+            <li><a routerLink="/parquets" class="text-gray-400 text-sm hover:text-white transition-colors">Parquets</a></li>
+            <li><a routerLink="/feuille-de-marbre" class="text-gray-400 text-sm hover:text-white transition-colors">Feuilles de marbre</a></li>
+            <li><a routerLink="/films-adhesifs-architecturaux" class="text-gray-400 text-sm hover:text-white transition-colors">Films Adhésifs Architecturaux</a></li>
+            <li><a routerLink="/revetement-de-sol-en-dalle-de-pvc" class="text-gray-400 text-sm hover:text-white transition-colors">Dalles PVC</a></li>
+            <li><a routerLink="/etancheite-liquide" class="text-gray-400 text-sm hover:text-white transition-colors">Étanchéité liquide</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-semibold text-lg mb-6">Suivez-nous</h4>
-          <div class="flex gap-3">
-            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#7cda24] transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-            </a>
-            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#7cda24] transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            </a>
-            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#7cda24] transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-            </a>
-          </div>
+          <h4 class="mb-6 text-lg font-semibold">Votre projet commence ici</h4>
+          <p class="mb-5 text-sm leading-relaxed text-gray-300">Travaux de rénovation à Genève et dans le canton de Vaud.</p>
+          <a routerLink="/devis" class="inline-block rounded-lg bg-[#7cda24] px-5 py-3 text-sm font-bold text-[#16304f]">Demander un devis</a>
+
         </div>
       </div>
 
@@ -73,4 +68,4 @@
       </div>
     </div>
   </footer>
-</main>
+</div>

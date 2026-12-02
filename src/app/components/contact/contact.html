@@ -78,51 +78,7 @@
         </div>
 
         <div class="bg-[#1c3c62] rounded-2xl shadow-2xl p-8 md:p-10 border border-gray-700">
-          <form (ngSubmit)="envoyerMessage()" #contactForm="ngForm" class="space-y-6">
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-
-              <div>
-                <label class="sr-only" for="prenom_contact">Prénom</label>
-                <input type="text" id="prenom_contact" name="prenom" [(ngModel)]="formData.prenom" required placeholder="Prénom" class="w-full p-4 text-white bg-[#2b2b2b] border border-gray-600 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7cda24] focus:border-transparent transition-all">
-              </div>
-
-              <div>
-                <label class="sr-only" for="nom_contact_page">Nom</label>
-                <input type="text" id="nom_contact_page" name="nom" [(ngModel)]="formData.nom" required placeholder="Nom" class="w-full p-4 text-white bg-[#2b2b2b] border border-gray-600 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7cda24] focus:border-transparent transition-all">
-              </div>
-            </div>
-
-            <div>
-              <label class="sr-only" for="email_contact_page">Adresse email</label>
-              <input type="email" id="email_contact_page" name="email" [(ngModel)]="formData.email" required placeholder="Adresse email" class="w-full p-4 text-white bg-[#2b2b2b] border border-gray-600 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7cda24] focus:border-transparent transition-all">
-            </div>
-
-            <div>
-              <label class="sr-only" for="tel_contact_page">Numéro de téléphone</label>
-              <input type="tel" id="tel_contact_page" name="telephone" [(ngModel)]="formData.telephone" placeholder="Numéro de téléphone" class="w-full p-4 text-white bg-[#2b2b2b] border border-gray-600 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7cda24] focus:border-transparent transition-all">
-            </div>
-
-            <div>
-              <label class="sr-only" for="msg_contact_page">Message</label>
-              <textarea id="msg_contact_page" name="message" [(ngModel)]="formData.message" required rows="5" placeholder="Message" class="w-full p-4 text-white bg-[#2b2b2b] border border-gray-600 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7cda24] focus:border-transparent transition-all"></textarea>
-            </div>
-
-            <p class="text-sm text-gray-400 leading-relaxed">
-              En soumettant ce formulaire, j'accepte que mes données personnelles soient utilisées pour me recontacter. Aucun autre traitement ne sera effectué avec mes informations. Pour connaître et exercer vos droits, veuillez consulter la <a href="https://sotrabat.ch/politique-de-confidentialite/" class="text-[#7cda24] hover:underline">Politique de confidentialité.</a>
-            </p>
-
-            <div class="flex justify-end pt-2">
-              <button type="submit" [disabled]="enCoursDEnvoi" class="w-full px-8 py-4 font-bold text-white uppercase transition duration-300 rounded-lg shadow-md md:w-auto bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 disabled:opacity-50 disabled:cursor-not-allowed">
-                {{ enCoursDEnvoi ? 'Envoi en cours...' : 'Envoyer' }}
-              </button>
-            </div>
-          </form>
-
-          @if (messageSucces) {
-            <div class="p-4 mt-6 text-green-400 bg-green-900/30 border border-green-500/30 rounded-lg text-center font-medium">
-              Merci ! Votre message a bien été envoyé.
-            </div>
-          }
+          <app-contact-form service="Page Contact générale" [dark]="true" />
         </div>
 
       </div>

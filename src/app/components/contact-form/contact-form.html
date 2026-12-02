@@ -1,0 +1,16 @@
+<form #contactForm="ngForm" (ngSubmit)="submit(contactForm)" class="contact-form space-y-5" [class.dark-form]="dark" novalidate>
+  <p class="text-sm" [class.text-gray-300]="dark" [class.text-gray-500]="!dark">Les champs marqués d’un astérisque sont obligatoires.</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <label class="field-label">Prénom *<input name="prenom" [(ngModel)]="formData.prenom" required maxlength="100" autocomplete="given-name" placeholder="Votre prénom" /></label>
+    <label class="field-label">Nom *<input name="nom" [(ngModel)]="formData.nom" required maxlength="100" autocomplete="family-name" placeholder="Votre nom" /></label>
+    <label class="field-label">Adresse e-mail *<input name="email" type="email" [(ngModel)]="formData.email" required email maxlength="254" autocomplete="email" placeholder="vous@exemple.ch" /></label>
+    <label class="field-label">Téléphone<input name="telephone" type="tel" [(ngModel)]="formData.telephone" maxlength="40" autocomplete="tel" placeholder="+41…" /></label>
+  </div>
+  <label class="field-label">Votre projet *<textarea name="message" [(ngModel)]="formData.message" required maxlength="5000" rows="5" placeholder="Décrivez votre projet et le lieu des travaux…"></textarea></label>
+  <p class="text-sm leading-relaxed" [class.text-gray-300]="dark" [class.text-gray-500]="!dark">Vos coordonnées sont utilisées pour répondre à votre demande et vous recontacter.</p>
+  <button type="submit" [disabled]="sending()" class="rounded-lg bg-[#7cda24] text-[#132a45] font-bold px-8 py-4 hover:bg-[#91e349] disabled:opacity-60 disabled:cursor-wait focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7cda24]">
+    {{ sending() ? 'Envoi en cours…' : 'Envoyer ma demande' }}
+  </button>
+  @if (status() === 'error') { <p role="alert" class="rounded-lg border border-red-300 bg-red-50 p-4 text-red-800 leading-relaxed">{{ errorMessage() }}</p> }
+  @if (status() === 'success') { <p role="status" class="rounded-lg border border-green-300 bg-green-50 p-4 text-green-800 leading-relaxed">Votre demande a été transmise. Merci, nous vous recontacterons prochainement.</p> }
+</form>

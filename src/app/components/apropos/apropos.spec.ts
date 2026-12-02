@@ -1,17 +1,21 @@
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Apropos } from './apropos';
+import { APropos } from './apropos';
 
-describe('Apropos', () => {
-  let component: Apropos;
-  let fixture: ComponentFixture<Apropos>;
+describe('APropos', () => {
+  let component: APropos;
+  let fixture: ComponentFixture<APropos>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Apropos],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      imports: [APropos],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Apropos);
+    fixture = TestBed.createComponent(APropos);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

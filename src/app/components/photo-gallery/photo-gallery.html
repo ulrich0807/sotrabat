@@ -1,0 +1,33 @@
+<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+  @for (item of items; track item.id) {
+    <figure class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div [class]="item.before ? 'grid grid-cols-2 gap-1' : ''">
+        @if (item.before) {
+          <button type="button" (click)="open(item, true)" class="relative block w-full overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#7cda24]" [attr.aria-label]="'Agrandir : ' + item.title + ' avant transformation'">
+            <img [src]="item.before" [alt]="item.title + ' avant transformation'" loading="lazy" decoding="async" width="720" height="540" class="h-64 w-full object-cover transition duration-300 hover:scale-105">
+            <span class="absolute bottom-3 left-3 rounded bg-black/75 px-3 py-1 text-xs font-semibold text-white">Avant</span>
+          </button>
+        }
+        <button type="button" (click)="open(item)" class="relative block w-full overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#7cda24]" [attr.aria-label]="'Agrandir : ' + item.title + (item.before ? ' après transformation' : '')">
+          <img [src]="item.image" [alt]="item.alt" loading="lazy" decoding="async" width="720" height="540" class="h-64 w-full object-cover transition duration-300 hover:scale-105">
+          @if (item.before) {
+            <span class="absolute bottom-3 left-3 rounded bg-[#1c3c62] px-3 py-1 text-xs font-semibold text-white">Après</span>
+          }
+        </button>
+      </div>
+      <figcaption class="p-5">
+        <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-gray-500">{{ item.inspiration ? 'Inspiration matériau' : item.category }}</p>
+        <h3 class="font-bold text-[#1c3c62]">{{ item.title }}</h3>
+      </figcaption>
+    </figure>
+  }
+</div>
+<dialog #viewer class="image-dialog" aria-label="Photographie agrandie" (click)="closeOnBackdrop($event)" (close)="selected.set(null)">
+  <div class="relative flex max-h-[92vh] flex-col overflow-hidden rounded-xl bg-white">
+    <button type="button" (click)="close()" aria-label="Fermer la photographie" class="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#1c3c62] text-3xl text-white shadow">×</button>
+    @if (selected(); as photo) {
+      <img [src]="photo.src" [alt]="photo.alt" class="min-h-0 w-full flex-1 object-contain">
+      <p class="shrink-0 px-6 py-4 text-center font-semibold text-[#1c3c62]">{{ photo.caption }}</p>
+    }
+  </div>
+</dialog>

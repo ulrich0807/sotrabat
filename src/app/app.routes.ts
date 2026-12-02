@@ -14,18 +14,19 @@ import { Catalogue } from './components/catalogue/catalogue';
 import { FeuilleDeMarbre } from './components/services/feuille-de-marbre/feuille-de-marbre';
 
 export const routes: Routes = [
-  { path: '', component: Home },
-  { path: 'renovation', component: Renovation },
-  { path: 'parquets', component: Parquets },
-  { path: 'films-adhesifs-architecturaux', component: FilmsAdhesifsArchitecturaux },
-  { path: 'revetement-de-sol-en-dalle-de-pvc', component: RevetementDallePvc },
-  { path: 'etancheite-liquide', component: EtancheiteLiquide },
-  { path: 'feuille-de-marbre', component: FeuilleDeMarbre },
-  { path: 'realisations', component: Realisations },
-  { path: 'contact', component: Contact },
-  { path: 'a-propos', component: APropos },
-  { path: 'catalogue', component: Catalogue },
-  { path: 'devis', component: Devis },
+  { path: '', component: Home, title: 'Sotrabat | Rénovation à Genève et Vaud' },
+  { path: 'accueil', redirectTo: '', pathMatch: 'full' },
+  { path: 'renovation', component: Renovation, title: 'Travaux de rénovation | Sotrabat' },
+  { path: 'parquets', component: Parquets, title: 'Pose et rénovation de parquet | Sotrabat' },
+  { path: 'films-adhesifs-architecturaux', component: FilmsAdhesifsArchitecturaux, title: 'Films adhésifs architecturaux | Sotrabat' },
+  { path: 'revetement-de-sol-en-dalle-de-pvc', component: RevetementDallePvc, title: 'Sols et dalles PVC | Sotrabat' },
+  { path: 'etancheite-liquide', component: EtancheiteLiquide, title: 'Étanchéité liquide | Sotrabat' },
+  { path: 'feuille-de-marbre', component: FeuilleDeMarbre, title: 'Feuilles de marbre naturel | Sotrabat' },
+  { path: 'realisations', component: Realisations, title: 'Nos réalisations | Sotrabat' },
+  { path: 'contact', component: Contact, title: 'Contact | Sotrabat' },
+  { path: 'a-propos', component: APropos, title: 'À propos | Sotrabat' },
+  { path: 'catalogue', component: Catalogue, title: 'Nos catalogues | Sotrabat' },
+  { path: 'devis', component: Devis, title: 'Demander un devis | Sotrabat' },
 
   // La route wildcard doit être TOUJOURS en dernier
   { path: '**', redirectTo: '' },

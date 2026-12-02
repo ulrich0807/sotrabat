@@ -1,0 +1,7 @@
+:host { display: block; }
+.field-label { display: flex; flex-direction: column; gap: .5rem; font-size: .95rem; font-weight: 600; color: #1c3c62; }
+input, textarea { width: 100%; padding: 1rem; border: 1px solid #d1d5db; border-radius: .5rem; background: #f9fafb; color: #111827; font: inherit; font-weight: 400; }
+input:focus, textarea:focus { outline: 2px solid #7cda24; outline-offset: 2px; }
+.ng-touched.ng-invalid { border-color: #dc2626; }
+.dark-form .field-label { color: white; }
+.dark-form input, .dark-form textarea { background: #fff; color: #111827; }

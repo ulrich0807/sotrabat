@@ -1,0 +1,33 @@
+<div class="space-y-6">
+  <h2 class="text-3xl font-bold text-[#1c3c62] md:text-4xl leading-tight">{{ content.title }}</h2>
+  <div class="w-24 h-1.5 bg-[#7cda24]"></div>
+  <p class="text-lg leading-relaxed text-gray-600">{{ content.introduction }}</p>
+  <h3 class="font-bold text-xl text-[#1c3c62]">{{ content.listTitle }}</h3>
+  <ul class="space-y-3 text-gray-700">
+    @for (service of content.services; track service) {
+      <li class="flex items-start gap-3">
+        <svg aria-hidden="true" class="w-5 h-5 mt-1 text-[#7cda24] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6" /></svg>
+        <span class="text-lg leading-relaxed">{{ service }}</span>
+      </li>
+    }
+  </ul>
+  @if (content.facts; as facts) {
+    <dl class="grid sm:grid-cols-2 gap-4 pt-2">
+      @for (fact of facts; track fact.label) {
+        <div class="rounded-xl bg-gray-50 border border-gray-100 p-5">
+          <dt class="font-bold text-[#1c3c62] mb-2">{{ fact.label }}</dt>
+          <dd class="text-gray-600 leading-relaxed">{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  }
+  <p class="text-lg leading-relaxed text-gray-600">{{ content.conclusion }}</p>
+  <p class="text-lg font-bold text-[#1c3c62]">{{ content.signature }}</p>
+  @if (catalogue; as document) {
+    <div class="bg-[#1c3c62] text-white p-6 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div><p class="font-bold text-lg">Découvrez notre collection</p><p class="text-gray-200 mt-1">Catalogue PDF · {{ document.pages }} pages</p></div>
+      <a [href]="document.file" download class="inline-flex justify-center shrink-0 rounded-lg bg-[#7cda24] text-[#132a45] font-bold px-5 py-3 hover:bg-[#91e349] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Télécharger le catalogue</a>
+    </div>
+    <a routerLink="/catalogue" class="inline-block font-semibold text-[#1c3c62] underline underline-offset-4 hover:text-[#477b20]">Voir tous nos catalogues</a>
+  }
+</div>

@@ -1,38 +1,37 @@
 <?php
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Headers: Content-Type");
-header("Access-Control-Allow-Methods: POST");
-header("Content-Type: application/json; charset=UTF-8");
+declare(strict_types=1);
+header('Content-Type: application/json; charset=UTF-8');
 
-$json = file_get_contents('php://input');
-$donnees = json_decode($json);
-
-if (!empty($donnees->nom) && !empty($donnees->email) && !empty($donnees->message)) {
-
-    $destinataire = "contact@sotrabat.ch";
-
-    // NOUVEAU : On récupère le nom du service (ou "Contact Général" par défaut)
-    $nomService = !empty($donnees->service) ? htmlspecialchars($donnees->service) : 'Contact Général';
-    $sujet = "Demande de devis - " . $nomService;
-
-    $contenu = "Nouvelle demande depuis la page : " . $nomService . "\n\n";
-    $contenu .= "Nom : " . htmlspecialchars($donnees->nom) . "\n";
-    $contenu .= "Email : " . htmlspecialchars($donnees->email) . "\n";
-    $contenu .= "Téléphone : " . htmlspecialchars($donnees->telephone) . "\n\n";
-    $contenu .= "Message :\n" . htmlspecialchars($donnees->message) . "\n";
-
-    $entetes = "From: webmaster@sotrabat.ch\r\n";
-    $entetes .= "Reply-To: " . htmlspecialchars($donnees->email) . "\r\n";
-
-    if(mail($destinataire, $sujet, $contenu, $entetes)) {
-        http_response_code(200);
-        echo json_encode(["success" => true]);
-    } else {
-        http_response_code(500);
-        echo json_encode(["success" => false]);
-    }
-} else {
-    http_response_code(400);
-    echo json_encode(["success" => false]);
+function respond(int $status, bool $success): void {
+    http_response_code($status);
+    echo json_encode(['success' => $success]);
+    exit;
 }
-?>
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    respond(405, false);
+}
+$data = json_decode(file_get_contents('php://input'), true);
+if (!is_array($data)) respond(400, false);
+$values = [];
+foreach (['nom', 'prenom', 'email', 'telephone', 'message', 'service'] as $field) {
+    if (isset($data[$field]) && !is_string($data[$field])) respond(400, false);
+    $values[$field] = trim($data[$field] ?? '');
+}
+if ($values['nom'] === '' || $values['prenom'] === '' || $values['message'] === '' ||
+    !filter_var($values['email'], FILTER_VALIDATE_EMAIL) ||
+    preg_match('/[\r\n]/', $values['email']) ||
+    strlen($values['message']) > 15000 || strlen($values['email']) > 254) {
+    respond(400, false);
+}
+$service = preg_replace('/[\r\n]+/', ' ', $values['service']) ?: 'Contact général';
+$subject = 'Demande de devis - ' . substr($service, 0, 180);
+$body = "Nouvelle demande depuis : " . $service . "\n\n";
+$body .= "Prénom : " . $values['prenom'] . "\nNom : " . $values['nom'] . "\n";
+$body .= "E-mail : " . $values['email'] . "\nTéléphone : " . $values['telephone'] . "\n\n";
+$body .= "Message :\n" . $values['message'] . "\n";
+$headers = "From: webmaster@sotrabat.ch\r\n";
+$headers .= "Reply-To: " . $values['email'] . "\r\n";
+$headers .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+$sent = @mail('contact@sotrabat.ch', $subject, $body, $headers);
+respond($sent ? 200 : 500, $sent);

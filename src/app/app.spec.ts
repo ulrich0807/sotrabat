@@ -1,23 +1,17 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
-
 describe('App', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [App], providers: [provideRouter([])] }).compileComponents();
   });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
+  it('affiche les six prestations dans le pied de page', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, sotrabat-front');
+    const footer = fixture.nativeElement.querySelector('footer') as HTMLElement;
+    expect(footer.querySelector('a[href="/feuille-de-marbre"]')).toBeTruthy();
+    expect(footer.querySelector('a[href="/etancheite-liquide"]')).toBeTruthy();
+    expect(footer.querySelector('a[href="/#services"]')).toBeTruthy();
+    expect(footer.querySelector('a[href="#"]')).toBeNull();
   });
 });

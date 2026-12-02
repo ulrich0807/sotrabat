@@ -1,17 +1,21 @@
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RevetementDeSolEnDalleDePvc } from './revetement-de-sol-en-dalle-de-pvc';
+import { RevetementDallePvc } from './revetement-de-sol-en-dalle-de-pvc';
 
-describe('RevetementDeSolEnDalleDePvc', () => {
-  let component: RevetementDeSolEnDalleDePvc;
-  let fixture: ComponentFixture<RevetementDeSolEnDalleDePvc>;
+describe('RevetementDallePvc', () => {
+  let component: RevetementDallePvc;
+  let fixture: ComponentFixture<RevetementDallePvc>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RevetementDeSolEnDalleDePvc],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      imports: [RevetementDallePvc],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(RevetementDeSolEnDalleDePvc);
+    fixture = TestBed.createComponent(RevetementDallePvc);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

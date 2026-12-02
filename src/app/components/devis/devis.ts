@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormsModule, Validators } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize } from 'rxjs';
 import { Router } from '@angular/router'; // <-- Indispensable pour la redirection
 import { ContactService } from '../../services/contact'; // <-- Ajuste le chemin selon ton dossier
 
@@ -13,14 +15,16 @@ import { ContactService } from '../../services/contact'; // <-- Ajuste le chemin
 export class Devis {
   private contactService = inject(ContactService);
   private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+  readonly errorMessage = signal('');
 
   currentStep = 1;
   totalSteps = 5;
   progressPercentage = 20;
 
   // États de l'interface
-  showSuccessPopup = false;
-  enCoursDEnvoi = false; // <-- Gère l'animation du bouton d'envoi
+  showSuccessPopup = signal(false);
+  enCoursDEnvoi = signal(false);
 
   // Objet pour stocker les saisies textuelles de l'utilisateur
   formData = {
@@ -68,6 +72,12 @@ export class Devis {
   }
 
   goNext() {
+    this.errorMessage.set('');
+    const choices = this.currentStep === 1 ? this.projectTypes : this.currentStep === 2 ? this.budgetOptions : this.currentStep === 3 ? this.delayOptions : null;
+    if (choices && !choices.some(option => option.selected)) {
+      this.errorMessage.set('Veuillez sélectionner une option pour continuer.');
+      return;
+    }
     if (this.currentStep < this.totalSteps) {
       this.currentStep++;
       this.updateProgress();
@@ -76,6 +86,7 @@ export class Devis {
   }
 
   goBack() {
+    this.errorMessage.set('');
     if (this.currentStep > 1) {
       this.currentStep--;
       this.updateProgress();
@@ -86,67 +97,54 @@ export class Devis {
     this.progressPercentage = (this.currentStep / this.totalSteps) * 100;
   }
 
-  // --- SOUMISSION DU FORMULAIRE ---
-  submitQuote() {
-    // 1. Vérification de sécurité pour les coordonnées
-    if (
-      !this.formData.nom ||
-      !this.formData.prenom ||
-      !this.formData.email ||
-      !this.formData.telephone
-    ) {
-      alert('Veuillez remplir vos coordonnées pour que nous puissions vous recontacter.');
+  submitQuote(): void {
+    if (this.enCoursDEnvoi()) return;
+    this.errorMessage.set('');
+    const email = this.formData.email.trim();
+    if (!this.formData.nom.trim() || !this.formData.prenom.trim() || !email || !this.formData.telephone.trim() || Validators.email(new FormControl(email))) {
+      this.errorMessage.set('Veuillez compléter vos coordonnées et saisir une adresse e-mail valide.');
       return;
     }
-
-    this.enCoursDEnvoi = true;
-
-    // 2. Récupération des choix cliqués
-    const selectedProject = this.projectTypes.find((p) => p.selected)?.label || 'Non spécifié';
-    const selectedBudget = this.budgetOptions.find((b) => b.selected)?.label || 'Non spécifié';
-    const selectedDelay = this.delayOptions.find((d) => d.selected)?.label || 'Non spécifié';
-
-    // 3. Formatage de toutes les réponses dans un beau message texte pour le mail
-    const messageComplet = `
---- DÉTAILS DU PROJET ---
-Type de projet : ${selectedProject}
-Budget estimé : ${selectedBudget}
-Délai souhaité : ${selectedDelay}
-Code Postal / Ville : ${this.formData.codePostal || 'Non renseigné'}
-
---- DESCRIPTION LIBRE ---
-${this.formData.description || 'Aucune description supplémentaire fournie.'}
-    `;
-
-    // 4. Objet final formaté pour correspondre au script PHP
-    const payload = {
-      nom: this.formData.nom,
-      prenom: this.formData.prenom,
-      email: this.formData.email,
-      telephone: this.formData.telephone,
-      service: 'Demande de Devis Complète', // Ce qui apparaîtra dans l'objet du mail
-      message: messageComplet,
-    };
-
-    // 5. Envoi des données via le service avec la double sécurité
-    this.contactService.envoyerMail(payload).subscribe({
-      next: (reponse) => {
-        // Cas 1 : Angular comprend parfaitement la réponse
-        this.enCoursDEnvoi = false;
-        this.showSuccessPopup = true; // On affiche la jolie popup de succès
+    if (!this.projectTypes.some(item => item.selected) || !this.budgetOptions.some(item => item.selected) || !this.delayOptions.some(item => item.selected)) {
+      this.errorMessage.set('Veuillez compléter le type de projet, le budget et le délai souhaité.');
+      return;
+    }
+    const message = [
+      '--- DÉTAILS DU PROJET ---',
+      'Type de projet : ' + this.projectTypes.find(item => item.selected)!.label,
+      'Budget estimé : ' + this.budgetOptions.find(item => item.selected)!.label,
+      'Délai souhaité : ' + this.delayOptions.find(item => item.selected)!.label,
+      'Code postal / Ville : ' + (this.formData.codePostal.trim() || 'Non renseigné'),
+      '',
+      '--- DESCRIPTION LIBRE ---',
+      this.formData.description.trim() || 'Aucune description supplémentaire fournie.',
+    ].join('\n');
+    this.enCoursDEnvoi.set(true);
+    this.contactService.envoyerMail({
+      nom: this.formData.nom.trim(),
+      prenom: this.formData.prenom.trim(),
+      email,
+      telephone: this.formData.telephone.trim(),
+      service: 'Demande de devis complète',
+      message,
+    }).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.enCoursDEnvoi.set(false)),
+    ).subscribe({
+      next: response => {
+        if (response.success === true) this.showSuccessPopup.set(true);
+        else this.showSendError();
       },
-      error: (erreur) => {
-        // Cas 2 : Angular ne comprend pas la réponse (mais l'e-mail est bien parti !)
-        this.enCoursDEnvoi = false; // <-- Indispensable pour débloquer le bouton
-        this.showSuccessPopup = true; // <-- On affiche quand même la popup car le mail est bien envoyé
-        console.log("Note : L'e-mail a été envoyé avec succès, l'erreur de parsing est ignorée.");
-      },
+      error: () => this.showSendError(),
     });
   }
-  // Action pour le bouton de la popup
-  closePopup() {
-    this.showSuccessPopup = false;
-    // On utilise le Router d'Angular pour une navigation rapide sans rechargement lourd de la page
-    this.router.navigate(['/accueil']);
+
+  private showSendError(): void {
+    this.errorMessage.set('Votre demande n’a pas pu être envoyée. Vos réponses sont conservées. Réessayez ou appelez-nous au +41 77 947 64 70.');
+  }
+
+  closePopup(): void {
+    this.showSuccessPopup.set(false);
+    this.router.navigate(['/']);
   }
 }

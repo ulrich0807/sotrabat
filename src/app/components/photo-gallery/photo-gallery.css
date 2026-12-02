@@ -1,0 +1,1 @@
+:host{display:block}.image-dialog{width:min(1100px,94vw);max-height:94vh;border:0;padding:0;background:transparent;overflow:visible}.image-dialog::backdrop{background:rgb(10 24 42 / .88)}.image-dialog img{max-height:80vh}button{cursor:pointer}
